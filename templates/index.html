@@ -7,7 +7,14 @@
 <body>
     <h1>Головна сторінка</h1>
     <p>Час на компьютері: <b>{{ hour }}:00</b></p>
-    <p>Статус кав'ярні: <b>{{ status }}</b></p>
+        
+    <p>Статус: 
+        {% if hour >= 11 and hour < 22 %}
+            <span style="color: green;"><b>Відкрито</b></span>
+        {% else %}
+            <span style="color: red;"><b>Закрито</b></span>
+        {% endif %}
+    </p>
 
     <br>
     <a href="/menu"> Перейти до меню <a>
