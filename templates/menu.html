@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню кав'ярні</title>
+</head>
+<body>
+    <h1>Наше меню</h1>
+    <p>Сьогодні: <b>{{ day }}</b></p>
+
+    {% if day == "Friday" %}
+        <p style="color: red;"><b>Сьогодні п'ятниця! Знижка 10% на все!</b></p>
+    {% endif %}
+
+    <ul>
+        {% for name, price in menu_items.items() %}
+            <li>
+                {{ name }} — 
+                {% if day == "Friday" %}
+
+                    <s>{{ price }} грн.</s> <b>{{ price * 0.9 }} грн.</b>
+                {% else %}
+                    <b>{{ price }} грн.</b>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/">Назад на головну</a>
+</body>
+</html>
