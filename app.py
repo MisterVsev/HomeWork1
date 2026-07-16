@@ -7,12 +7,7 @@ app = Flask(__name__)
 def home():
     current_hour = datetime.now().hour
 
-    if current_hour >= 11 and current_hour < 22:
-        shop_status = "Відкрито"
-    else:
-        shop_status = "Закрито"
-
-    return render_template("index.html", hour=current_hour, status=shop_status)
+    return render_template("index.html", hour=current_hour)
 @app.route("/menu")
 def menu():
     current_day = datetime.now().strftime("%A")
